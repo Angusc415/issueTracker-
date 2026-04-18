@@ -45,7 +45,7 @@ router.post("/", async (req, res) => {
       `INSERT INTO issues (project_id, title, description, created_by, assigned_to)
        VALUES ($1, $2, $3, $4, $5)
        RETURNING *`,
-      [project_id, title, description, created_by, assigned_to]
+      [project_id, title, description, created_by, assigned_to ?? null]
     );
 
     res.status(201).json(result.rows[0]);
